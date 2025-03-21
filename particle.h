@@ -1,5 +1,6 @@
-// Beginning of particle class
-
+// Particle header
+#ifndef PARTICLE_H
+#define PARTICLE_H
 #include<iostream>
 #include<string>
 #include<vector>
@@ -7,22 +8,35 @@
 
 using std::string;
 
-class particle
+class Particle
 {
 private:
-  string particle_name;
+  string particleName;
   // Four-vector (a std::vector) goes here
+  double E{0.0};
+  double xMomentum{0.0};
+  double yMomentum{0.0};
+  double zMomentum{0.0};
+  std::vector<double> *fourMomentum{nullptr};
 
 public:
   // Constructors
   // Here you need a default constructor, a parameterised constructor and a copy constructor
+  Particle() : particleName{"Ghost"},
+               E{0.0},
+               xMomentum{0.0},
+               yMomentum{0.0},
+               zMomentum{0.0},
+               fourMomentum{E,xMomentum,yMomentum,zMomentum}{};
   // The parameterised constructor needs to dynamically allocate the std::vector containing the four-vector elements
+  Particle(const string &pName, double energyIn, double xMomIn, double yMomIn, double zMomIn ,std::vector<double> fourMomentumIn) :
+           particleName{pName}, fourMomentum{fourMomentum}{}
   // The parameterised constructor also needs to check the validity of the energy component
   // The copy constructor needs to make a deep copy of the std::vector holding the 4-momentum
 
   // Destructor
   // The destructor needs to free the memory allocated by the constructor
-
+  ~Particle(){std::cout<<"destroy"<<std::endl;}
   // Assignment operator
   // The assignment operator needs to avoid self-assignment using the *this pointer
 
@@ -42,3 +56,5 @@ public:
   // void print_data();
 
 };
+
+#endif
