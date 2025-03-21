@@ -23,7 +23,7 @@ int main()
 {
 
   // Create the following particles: 
-  e Particle();
+  Particle electron("electron", 5, 1,2,3, );
   // two electrons, four muons, one antielectron, one antimuon 
   // Use the parameterised constructor to do these
 

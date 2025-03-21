@@ -8,6 +8,20 @@
 
 using std::string;
 
+// class fourMomentum
+// {
+//   private:
+//   double E{0.0};
+//   double xMomentum{0.0};
+//   double yMomentum{0.0};
+//   double zMomentum{0.0};
+//   std::vector<double*> fourMomentum{4, nullptr};
+
+//   public:
+//   fourMomentum() : E{0.0}, xMomentum{0.0}, yMomentum{0.0}, zMomentum{0.0} {}
+
+// };
+
 class Particle
 {
 private:
@@ -17,7 +31,7 @@ private:
   double xMomentum{0.0};
   double yMomentum{0.0};
   double zMomentum{0.0};
-  std::vector<double> *fourMomentum{nullptr};
+  std::vector<double*> fourMomentum{4, nullptr};
 
 public:
   // Constructors
@@ -27,10 +41,10 @@ public:
                xMomentum{0.0},
                yMomentum{0.0},
                zMomentum{0.0},
-               fourMomentum{E,xMomentum,yMomentum,zMomentum}{};
+               fourMomentum{}{};
   // The parameterised constructor needs to dynamically allocate the std::vector containing the four-vector elements
   Particle(const string &pName, double energyIn, double xMomIn, double yMomIn, double zMomIn ,std::vector<double> fourMomentumIn) :
-           particleName{pName}, fourMomentum{fourMomentum}{}
+           particleName{pName}, fourMomentum{fourMomentumIn}{}
   // The parameterised constructor also needs to check the validity of the energy component
   // The copy constructor needs to make a deep copy of the std::vector holding the 4-momentum
 
