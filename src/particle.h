@@ -12,8 +12,7 @@ class Particle
 {
 private:
   std::string particleName;
-  // Four-vector (a std::vector) goes here
-//   std::unique_ptr<std::vector<double>> fourMomentum;
+  bool isValidParticle(const std::string& particleName) const;
   std::unique_ptr<std::vector<double>> fourMomentum;
 
 public:
