@@ -23,9 +23,17 @@ int main()
 {
 
   // Create the following particles: 
-  Particle electron("electron", 10.0, 1.0, 2.0, 3.0);
-  electron.print_data();
-  // two electrons, four muons, one antielectron, one antimuon 
+  Particle electron1("electron", 10.0, 1.0, 2.0, 3.0);
+  electron1.print_data();
+  Particle electron2("electron", 5.0,1.2,3.1,3);
+  electron2.print_data();
+  Particle combined = electron1 + electron2;
+  combined.print_data();
+  
+  Particle muon1("muon", 12, 3.1,4.2,3);
+  Particle muon2("muon", 12, 3.1,4.2,3);
+  std::cout<<muon1.dot_product(muon2)<<std::endl;
+  // two electrons, four muons
   // Use the parameterised constructor to do these
 
   // Print out the data from all the particles 
