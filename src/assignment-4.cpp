@@ -21,23 +21,58 @@ using std::string;
 // Main program
 int main()
 {
-
-  // Create the following particles: 
-  Particle electron1("electron", 10.0, 1.0, 2.0, 3.0);
+  // Part 3.
+  // Creating list of particles: 
+  Particle electron1("Electron #1", 10.0, 1.0, 2.0, 3.0);
+  Particle electron2("Electron #2", 5.0,1.2,3.1,3);
+  Particle muon1("Muon #1", 12, 3.1,4.2,3);
+  Particle muon2("Muon #2", 12, 3.1,4.2,3);
+  Particle tau1("Tau #1", 12, 3.1,4.2,3);
+  Particle tau2("Tau #2", 12, 3.1,4.2,3);
+  // Addint them to test vector
+  std::vector<Particle> particles;
+  particles.push_back(electron1);
+  particles.push_back(electron2);
+  particles.push_back(muon1);
+  particles.push_back(muon2);
+  particles.push_back(tau1);
+  particles.push_back(tau2);
   electron1.print_data();
-  Particle electron2("electron", 5.0,1.2,3.1,3);
   electron2.print_data();
-  Particle combined = electron1 + electron2;
-  combined.print_data();
   
-  Particle muon1("muon", 12, 3.1,4.2,3);
-  Particle muon2("muon", 12, 3.1,4.2,3);
-  std::cout<<muon1.dot_product(muon2)<<std::endl;
-  // two electrons, four muons
-  // Use the parameterised constructor to do these
+  // Summing 4-momenta of the two electrons
+  Particle combinedElectron = electron1 + electron2;
+  combinedElectron.print_data();
+  // Dot product of two muons
+  double muonDotProduct = muon1.dot_product(muon2);
+  
+  std::cout<<muonDotProduct<<std::endl;
+  // Assignment of first electron to new electron
+  Particle newElectron;
+  newElectron = electron1;
+  std::cout << "\nNew electron assigned from Electron #1" << std::endl;
+  newElectron.print_data();
 
-  // Print out the data from all the particles 
+  // Copy constructor of first muon to new muon
+  Particle newMuon(muon1);
+  std::cout <<"\nNew Muon copy constructed from Muon #1" <<std::endl;
+  newMuon.print_data();
 
+  // Move assignment
+  // Create new tau and move assign Tau #1 to the new one
+  Particle newTau("Tau #3", 50.0, 5.0, 6.0, 7.0);
+  std::cout<<"\nNew tau:"<< std::endl;
+  newTau.print_data();
+  // Move assign
+  newTau = std::move(tau1);
+  std::cout<<"\nNew tau after move assignment:"<<std::endl;
+  newTau.print_data();
+
+  // Move constructor to replace
+  particles[4] = std::move(tau2);
+  std::cout << "\nMoving Tau #2 into vector element originally holding Tau #1" <<std::endl;
+  particles[4].print_data();
+  
   // Sum the four-momenta of the two electrons 
   // Take the dot product of the two four-muons
   // Assignment operator of the first electron to a new electron
