@@ -6,7 +6,6 @@
 #include<string>
 #include<vector>
 #include<cmath>
-#include<stdexcept>
 #include<initializer_list>
 
 class Particle

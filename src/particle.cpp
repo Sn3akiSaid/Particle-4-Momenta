@@ -1,6 +1,7 @@
 #include"particle.h"
 #include<iostream>
 #include<utility>
+#include<stdexcept>
 
   Particle::Particle() : particleName{"Ghost"},
                fourMomentum
@@ -23,7 +24,7 @@
            // The parameterised constructor checks the validity of the energy component
             if (E<0) 
              {
-               throw std::invalid_argument("Negative energy");
+               throw std::invalid_argument("Energy cannot be negative.");
              }
            }
 
@@ -72,7 +73,7 @@
   {
   if (E<0)
   {
-    throw std::invalid_argument("Negative energy detected.");
+    throw std::invalid_argument("Energy cannot be negative.");
   }(*fourMomentum)[0]=E;
   }
   void Particle::setPx(double px) {(*fourMomentum)[1]=px;}
@@ -84,7 +85,8 @@
   // void print_data();
   void Particle::print_data() const
   {
-   std::cout << "Particle: " << particleName << "\n4-Momentum: ("
+   std::cout << "\n\033[4m" << particleName << "\033[0m"
+             << "\n\n4-Momentum: ("
              << getE() << ", " 
              << getPx() << ", "
              << getPy() << ", " 
