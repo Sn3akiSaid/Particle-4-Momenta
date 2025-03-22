@@ -12,13 +12,6 @@
 #include"particle.h"
 using std::string;
 
-// Beginning of particle class
-
-
-// Implementation of functions goes here
-
-// End of particle class and associated member functions
-
 // Main program
 int main()
 {
@@ -42,6 +35,7 @@ int main()
     particles.push_back(tau1);
     particles.push_back(tau2);
 
+    // Print electron data
     particles[0].print_data();
     particles[1].print_data();
     
@@ -76,8 +70,6 @@ int main()
 
     // Create new tau and move assign Tau #1 to the new one
     Particle newTau("Tau New", 50.0, 5.0, 6.0, 7.0);
-
-    std::cout<<"\n\033[4mNew tau\033[0m"<< std::endl;
     newTau.print_data();
     // Move assign
     newTau = std::move(tau1);

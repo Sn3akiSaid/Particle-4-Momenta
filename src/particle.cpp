@@ -17,7 +17,15 @@
                                                                                     0.0,
                                                                                     0.0,
                                                                                     0.0})
-               ){}
+               )
+               {
+                // Check fourMomentum element size
+                if (fourMomentum->size() != 4)
+                {
+                 throw std::logic_error("Four-momentum cannot have more than 4 elements");
+                }
+               }
+
   // The parameterised constructor dynamically allocates the std::vector containing the four-vector elements
   Particle::Particle(const std::string &pName, double E, double px, double py, double pz) :
             particleName{pName},
@@ -37,6 +45,11 @@
             if (!isValidParticle(particleName))
             {
                 throw std::invalid_argument("Invalid particle name used. Must be 'Electron', 'Muon', 'Tau' or a combined particle");
+            }
+            // Check size of vector
+            if (fourMomentum->size() != 4)
+            {
+             throw std::logic_error("Four-momentum cannot have more than 4 elements");
             }
            }
 
@@ -59,7 +72,6 @@
   }
 
   // Move constructor steals the memory from the object you're calling it on
-  // default due to unique_ptr
   Particle::Particle(Particle &&other) noexcept : particleName(std::move(other.particleName)),
                                                   fourMomentum(std::move(other.fourMomentum))
                                                   {
@@ -82,7 +94,6 @@
   Particle::~Particle() = default;
 
   // Getter functions (accessors) to individual elements of 4-momentum
-
   double Particle::getE() const {return fourMomentum->at(0);}
   double Particle::getPx() const {return fourMomentum->at(1);}
   double Particle::getPy() const {return fourMomentum->at(2);}
@@ -101,8 +112,6 @@
   void Particle::setPz(double pz) {(*fourMomentum)[3]=pz;}
 
   // Function to print info about a particle 
-  // To understand memory management better: can you print the location in memory of the particle?
-  // void print_data();
   void Particle::print_data() const
   {
    std::cout << "\n\033[4m" << particleName << "\033[0m"
